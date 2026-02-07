@@ -25,7 +25,8 @@ export default async function OnboardingPage() {
     <OnboardingWizard
       userName={user.name?.split(' ')[0] || 'there'}
       isCalendarConnected={user.calendarConnected}
-      connectedEmail={user.googleEmail}
+      connectedEmail={user.calendarEmail || user.googleEmail}
+      connectedProvider={user.calendarProvider}
     />
   )
 }

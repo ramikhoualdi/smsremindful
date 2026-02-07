@@ -128,7 +128,7 @@ export default async function DashboardPage() {
             </div>
             <p className="text-xs text-muted-foreground">
               {user.calendarConnected
-                ? user.googleEmail
+                ? (user.calendarEmail || user.googleEmail)
                 : 'Connect to sync appointments'}
             </p>
           </CardContent>
@@ -148,7 +148,7 @@ export default async function DashboardPage() {
               className="w-full justify-start"
             >
               <Link href="/dashboard/settings">
-                {user.calendarConnected ? '✓' : '1.'} Connect Google Calendar
+                {user.calendarConnected ? '✓' : '1.'} Connect Calendar
               </Link>
             </Button>
             <Button asChild variant="outline" className="w-full justify-start">

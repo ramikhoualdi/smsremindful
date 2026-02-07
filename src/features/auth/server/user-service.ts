@@ -81,6 +81,7 @@ export const getOrCreateUser = cache(async (
 
 export async function updateCalendarConnection(
   userId: string,
+  provider: 'google' | 'outlook',
   tokens: {
     accessToken: string
     refreshToken: string
@@ -88,19 +89,42 @@ export async function updateCalendarConnection(
     email?: string
   }
 ): Promise<void> {
-  await getAdminDb().collection(USERS_COLLECTION).doc(userId).update({
+  const updateData: Record<string, unknown> = {
     calendarConnected: true,
-    googleAccessToken: tokens.accessToken,
-    googleRefreshToken: tokens.refreshToken,
-    googleTokenExpiresAt: tokens.expiresAt || null,
-    googleEmail: tokens.email || null,
+    calendarProvider: provider,
+    calendarAccessToken: tokens.accessToken,
+    calendarRefreshToken: tokens.refreshToken,
+    calendarTokenExpiresAt: tokens.expiresAt || null,
+    calendarEmail: tokens.email || null,
     updatedAt: new Date(),
-  })
+  }
+
+  // Also write to legacy Google fields for backward compatibility
+  if (provider === 'google') {
+    updateData.googleAccessToken = tokens.accessToken
+    updateData.googleRefreshToken = tokens.refreshToken
+    updateData.googleTokenExpiresAt = tokens.expiresAt || null
+    updateData.googleEmail = tokens.email || null
+  } else {
+    // Clear legacy Google fields when switching to another provider
+    updateData.googleAccessToken = null
+    updateData.googleRefreshToken = null
+    updateData.googleTokenExpiresAt = null
+    updateData.googleEmail = null
+  }
+
+  await getAdminDb().collection(USERS_COLLECTION).doc(userId).update(updateData)
 }
 
 export async function disconnectCalendar(userId: string): Promise<void> {
   await getAdminDb().collection(USERS_COLLECTION).doc(userId).update({
     calendarConnected: false,
+    calendarProvider: null,
+    calendarAccessToken: null,
+    calendarRefreshToken: null,
+    calendarTokenExpiresAt: null,
+    calendarEmail: null,
+    // Clear legacy Google fields too
     googleAccessToken: null,
     googleRefreshToken: null,
     googleTokenExpiresAt: null,
@@ -118,8 +142,19 @@ export async function updateLastCalendarSync(userId: string): Promise<void> {
 }
 
 // Helper to convert Firestore doc to User type
+// Includes lazy migration: if legacy google* fields exist but new calendar* fields don't,
+// populate new fields from legacy ones so the rest of the app can use the generic fields.
 function docToUser(doc: FirebaseFirestore.DocumentSnapshot): User {
   const data = doc.data()!
+
+  // Lazy migration: populate generic calendar fields from legacy Google fields
+  const hasLegacyGoogle = data.googleAccessToken && !data.calendarProvider
+  const calendarProvider = data.calendarProvider ?? (hasLegacyGoogle ? 'google' : null)
+  const calendarAccessToken = data.calendarAccessToken ?? (hasLegacyGoogle ? data.googleAccessToken : undefined)
+  const calendarRefreshToken = data.calendarRefreshToken ?? (hasLegacyGoogle ? data.googleRefreshToken : undefined)
+  const calendarTokenExpiresAt = data.calendarTokenExpiresAt ?? (hasLegacyGoogle ? data.googleTokenExpiresAt : undefined)
+  const calendarEmail = data.calendarEmail ?? (hasLegacyGoogle ? data.googleEmail : undefined)
+
   return {
     id: doc.id,
     clerkId: data.clerkId,
@@ -139,6 +174,11 @@ function docToUser(doc: FirebaseFirestore.DocumentSnapshot): User {
     googleRefreshToken: data.googleRefreshToken,
     googleTokenExpiresAt: data.googleTokenExpiresAt?.toDate(),
     googleEmail: data.googleEmail,
+    calendarProvider,
+    calendarAccessToken,
+    calendarRefreshToken,
+    calendarTokenExpiresAt: calendarTokenExpiresAt?.toDate(),
+    calendarEmail,
     lastCalendarSync: data.lastCalendarSync?.toDate(),
     onboardingCompleted: data.onboardingCompleted ?? false,
     createdAt: data.createdAt?.toDate(),

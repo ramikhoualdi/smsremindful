@@ -214,7 +214,7 @@ export const howToReduceNoShowsPost: BlogPostWithContent = {
     {
       type: 'callout',
       title: 'Start Reducing No-Shows Today',
-      text: 'SMS Remindful makes automated text reminders simple. Sync with Google Calendar and start sending reminders in minutes.',
+      text: 'SMS Remindful makes automated text reminders simple. Sync with Google Calendar or Outlook and start sending reminders in minutes.',
     },
     {
       type: 'heading',

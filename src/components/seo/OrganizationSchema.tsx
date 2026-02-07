@@ -6,7 +6,7 @@ export function OrganizationSchema() {
     url: 'https://smsremindful.com',
     logo: 'https://smsremindful.com/logo.png',
     description:
-      'Automated SMS appointment reminders for appointment-based businesses. Reduce no-shows with Google Calendar integration.',
+      'Automated SMS appointment reminders for appointment-based businesses. Reduce no-shows with Google Calendar and Outlook integration.',
     foundingDate: '2025',
     parentOrganization: {
       '@type': 'Organization',

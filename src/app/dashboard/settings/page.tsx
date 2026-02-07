@@ -37,7 +37,7 @@ export default async function SettingsPage({
 
       {params.success === 'calendar_connected' && (
         <div className="rounded-lg bg-green-50 p-4 text-green-800 dark:bg-green-900/20 dark:text-green-400">
-          Google Calendar connected successfully! Click &quot;Sync Now&quot; to import your appointments.
+          Calendar connected successfully! Click &quot;Sync Now&quot; to import your appointments.
         </div>
       )}
 
@@ -72,7 +72,8 @@ export default async function SettingsPage({
         <CardContent>
           <CalendarConnection
             isConnected={user.calendarConnected}
-            connectedEmail={user.googleEmail}
+            connectedEmail={user.calendarEmail || user.googleEmail}
+            connectedProvider={user.calendarProvider}
             lastSyncedAt={user.lastCalendarSync}
           />
         </CardContent>
@@ -108,7 +109,7 @@ export default async function SettingsPage({
 function getErrorMessage(error: string): string {
   switch (error) {
     case 'oauth_denied':
-      return 'You denied access to Google Calendar. Please try again if you want to connect.'
+      return 'You denied calendar access. Please try again if you want to connect.'
     case 'missing_params':
       return 'Invalid OAuth response. Please try connecting again.'
     case 'invalid_state':
@@ -116,7 +117,7 @@ function getErrorMessage(error: string): string {
     case 'user_mismatch':
       return 'User session mismatch. Please sign in again and try connecting.'
     case 'missing_tokens':
-      return 'Failed to get access tokens from Google. Please try again.'
+      return 'Failed to get access tokens. Please try again.'
     case 'callback_failed':
       return 'Failed to complete the connection. Please try again.'
     default:

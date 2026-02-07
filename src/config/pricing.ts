@@ -22,7 +22,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     featured: false,
     features: [
       'Up to 300 SMS/month',
-      'Google Calendar sync',
+      'Google Calendar & Outlook sync',
       'SMS templates',
       'Automated scheduling',
       'Dashboard analytics',
@@ -39,7 +39,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     featured: true,
     features: [
       'Up to 800 SMS/month',
-      'Google Calendar sync',
+      'Google Calendar & Outlook sync',
       'SMS templates',
       'Automated scheduling',
       'Dashboard analytics',
@@ -56,7 +56,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     featured: false,
     features: [
       'Up to 2,000 SMS/month',
-      'Google Calendar sync',
+      'Google Calendar & Outlook sync',
       'SMS templates',
       'Automated scheduling',
       'Dashboard analytics',

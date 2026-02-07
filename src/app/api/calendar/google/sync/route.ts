@@ -21,9 +21,12 @@ export async function POST() {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
+    const accessToken = user.calendarAccessToken || user.googleAccessToken
+    const refreshToken = user.calendarRefreshToken || user.googleRefreshToken
+
     console.log('User found:', { id: user.id, calendarConnected: user.calendarConnected })
 
-    if (!user.calendarConnected || !user.googleAccessToken || !user.googleRefreshToken) {
+    if (!user.calendarConnected || !accessToken || !refreshToken) {
       console.log('Sync failed: Calendar not connected or missing tokens')
       return NextResponse.json(
         { error: 'Calendar not connected' },
@@ -34,8 +37,8 @@ export async function POST() {
     // Fetch events from Google Calendar (next 30 days)
     console.log('Fetching events from Google Calendar...')
     const events = await getCalendarEvents(
-      user.googleAccessToken,
-      user.googleRefreshToken,
+      accessToken,
+      refreshToken,
       {
         timeMin: new Date(),
         timeMax: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
@@ -46,7 +49,7 @@ export async function POST() {
 
     // Sync events to Firestore
     console.log('Syncing events to Firestore...')
-    const result = await syncCalendarEvents(user.id, events)
+    const result = await syncCalendarEvents(user.id, events, 'google')
     console.log('Sync result:', result)
 
     // Update last sync time

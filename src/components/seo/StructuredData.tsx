@@ -8,7 +8,7 @@ export function ProductStructuredData() {
     applicationSubCategory: 'Appointment Reminder Software',
     operatingSystem: 'Web',
     description:
-      'Automated SMS appointment reminder software that syncs with Google Calendar to reduce no-shows for appointment-based businesses. Helps dental practices, salons, consultants, coaches, and service businesses send timely text reminders to clients.',
+      'Automated SMS appointment reminder software that syncs with Google Calendar and Microsoft Outlook to reduce no-shows for appointment-based businesses. Helps dental practices, salons, consultants, coaches, and service businesses send timely text reminders to clients.',
     url: 'https://smsremindful.com',
     image: 'https://smsremindful.com/og-image.png',
     offers: [
@@ -46,7 +46,7 @@ export function ProductStructuredData() {
       },
     ],
     featureList: [
-      'Google Calendar sync',
+      'Google Calendar and Outlook sync',
       'Automated SMS reminders',
       'Customizable SMS templates',
       'Variable interpolation (client name, date, time)',
@@ -56,7 +56,7 @@ export function ProductStructuredData() {
       'TCPA-compliant opt-out handling',
       'No contracts required',
     ],
-    softwareRequirements: 'Google Calendar account',
+    softwareRequirements: 'Google Calendar or Microsoft Outlook account',
     author: {
       '@type': 'Organization',
       name: 'SaaSyful LLC',
@@ -77,7 +77,7 @@ const faqItems = [
   {
     question: 'What calendars does SMS Remindful support?',
     answer:
-      'SMS Remindful currently integrates with Google Calendar. We extract appointment details including date, time, and attendee information to send automated SMS reminders. Outlook calendar integration is planned for future releases.',
+      'SMS Remindful integrates with Google Calendar and Microsoft Outlook. We extract appointment details including date, time, and attendee information to send automated SMS reminders. More calendar integrations are coming soon.',
   },
   {
     question: 'How much does SMS Remindful cost?',
@@ -107,12 +107,12 @@ const faqItems = [
   {
     question: 'How does SMS Remindful compare to Weave or Solutionreach?',
     answer:
-      "SMS Remindful is a focused, affordable alternative to enterprise solutions. While Weave costs $300-400/month and Solutionreach starts at $329/month, SMS Remindful starts at just $49/month. We focus on doing one thing well: automated SMS appointment reminders with Google Calendar sync.",
+      "SMS Remindful is a focused, affordable alternative to enterprise solutions. While Weave costs $300-400/month and Solutionreach starts at $329/month, SMS Remindful starts at just $49/month. We focus on doing one thing well: automated SMS appointment reminders with calendar sync.",
   },
   {
     question: 'What industries can use SMS Remindful?',
     answer:
-      'SMS Remindful works for any appointment-based business including dental practices, medical clinics, salons and spas, consultants, coaches, therapists, veterinary clinics, auto services, and any business that schedules appointments via Google Calendar.',
+      'SMS Remindful works for any appointment-based business including dental practices, medical clinics, salons and spas, consultants, coaches, therapists, veterinary clinics, auto services, and any business that schedules appointments via Google Calendar or Outlook.',
   },
 ]
 

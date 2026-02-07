@@ -103,7 +103,7 @@ export async function GET(request: NextRequest) {
     // Update calendar connection
     console.log('Updating calendar connection...')
     try {
-      await updateCalendarConnection(user.id, {
+      await updateCalendarConnection(user.id, 'google', {
         accessToken: tokens.access_token,
         refreshToken: tokens.refresh_token,
         expiresAt: tokens.expiry_date ? new Date(tokens.expiry_date) : undefined,

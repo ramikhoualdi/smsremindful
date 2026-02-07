@@ -16,10 +16,17 @@ export const userSchema = z.object({
   trialEndsAt: z.date(),
   smsCreditsRemaining: z.number().default(20),
   calendarConnected: z.boolean().default(false),
+  // Legacy Google-specific fields (kept for backward compatibility)
   googleAccessToken: z.string().optional(),
   googleRefreshToken: z.string().optional(),
   googleTokenExpiresAt: z.date().optional(),
   googleEmail: z.string().optional(),
+  // Provider-agnostic calendar fields
+  calendarProvider: z.enum(['google', 'outlook']).nullable().default(null),
+  calendarAccessToken: z.string().optional(),
+  calendarRefreshToken: z.string().optional(),
+  calendarTokenExpiresAt: z.date().optional(),
+  calendarEmail: z.string().optional(),
   lastCalendarSync: z.date().optional(),
   onboardingCompleted: z.boolean().default(false),
   createdAt: z.date(),
@@ -42,6 +49,11 @@ export const createUserSchema = userSchema.omit({
   googleRefreshToken: true,
   googleTokenExpiresAt: true,
   googleEmail: true,
+  calendarProvider: true,
+  calendarAccessToken: true,
+  calendarRefreshToken: true,
+  calendarTokenExpiresAt: true,
+  calendarEmail: true,
   lastCalendarSync: true,
 })
 

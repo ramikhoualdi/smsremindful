@@ -81,7 +81,8 @@ export async function deleteAppointment(appointmentId: string): Promise<void> {
 
 export async function syncCalendarEvents(
   userId: string,
-  events: CalendarEvent[]
+  events: CalendarEvent[],
+  sourceCalendar: 'google' | 'outlook' = 'google',
 ): Promise<{ created: number; updated: number; deleted: number }> {
   const now = new Date()
   let created = 0
@@ -136,7 +137,7 @@ export async function syncCalendarEvents(
         location: event.location,
         status: 'scheduled',
         lastSyncedAt: now,
-        sourceCalendar: 'google',
+        sourceCalendar,
       })
       created++
     }

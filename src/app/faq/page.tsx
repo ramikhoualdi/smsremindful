@@ -33,22 +33,22 @@ const faqCategories = [
       {
         question: 'How does SMS Remindful work?',
         answer:
-          'SMS Remindful connects to your Google Calendar and automatically sends SMS reminders to your clients before their appointments. You set up your reminder templates and schedules once, then the system handles everything automatically.',
+          'SMS Remindful connects to your Google Calendar or Microsoft Outlook and automatically sends SMS reminders to your clients before their appointments. You set up your reminder templates and schedules once, then the system handles everything automatically.',
       },
       {
         question: 'How does the free trial work?',
         answer:
-          'Start with a 7-day free trial that includes 20 SMS credits. No credit card required. Connect your Google Calendar, set up your reminder templates, and see the value before committing to a paid plan.',
+          'Start with a 7-day free trial that includes 20 SMS credits. No credit card required. Connect your Google Calendar or Outlook, set up your reminder templates, and see the value before committing to a paid plan.',
       },
       {
         question: 'What calendars do you support?',
         answer:
-          'SMS Remindful currently integrates with Google Calendar. We automatically sync your appointments and extract client information to send reminders. Outlook/Microsoft Calendar integration is planned for Q2 2025.',
+          'SMS Remindful integrates with Google Calendar and Microsoft Outlook. We automatically sync your appointments and extract client information to send reminders. More calendar integrations are coming soon.',
       },
       {
         question: 'How long does setup take?',
         answer:
-          'Most users are up and running in under 5 minutes. Simply connect your Google Calendar, customize your reminder templates (or use our defaults), and configure your reminder timing. That\'s it!',
+          'Most users are up and running in under 5 minutes. Simply connect your Google Calendar or Outlook, customize your reminder templates (or use our defaults), and configure your reminder timing. That\'s it!',
       },
     ],
   },
@@ -83,7 +83,7 @@ const faqCategories = [
       {
         question: 'What industries can use SMS Remindful?',
         answer:
-          'SMS Remindful works for any appointment-based business including dental practices, medical clinics, salons and spas, consultants, coaches, therapists, veterinary clinics, auto services, and any business that schedules appointments via Google Calendar.',
+          'SMS Remindful works for any appointment-based business including dental practices, medical clinics, salons and spas, consultants, coaches, therapists, veterinary clinics, auto services, and any business that schedules appointments via Google Calendar or Outlook.',
       },
       {
         question: 'Is this only for dental practices?',
@@ -158,7 +158,7 @@ const faqCategories = [
       {
         question: 'Why should I choose SMS Remindful over competitors?',
         answer:
-          'Choose SMS Remindful if you want: (1) affordable pricing (5-7x cheaper than enterprise solutions), (2) no long-term contracts, (3) simple setup in under 5 minutes, (4) Google Calendar integration, and (5) a focused tool that does one thing really well.',
+          'Choose SMS Remindful if you want: (1) affordable pricing (5-7x cheaper than enterprise solutions), (2) no long-term contracts, (3) simple setup in under 5 minutes, (4) Google Calendar and Outlook integration, and (5) a focused tool that does one thing really well.',
       },
     ],
   },

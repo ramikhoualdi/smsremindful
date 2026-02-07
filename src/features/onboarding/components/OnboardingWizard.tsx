@@ -11,6 +11,7 @@ interface OnboardingWizardProps {
   userName: string
   isCalendarConnected: boolean
   connectedEmail?: string
+  connectedProvider?: 'google' | 'outlook' | null
 }
 
 type Step = 'profile' | 'calendar' | 'test'
@@ -19,6 +20,7 @@ export function OnboardingWizard({
   userName,
   isCalendarConnected,
   connectedEmail,
+  connectedProvider,
 }: OnboardingWizardProps) {
   const router = useRouter()
   const [currentStep, setCurrentStep] = useState<Step>('profile')
@@ -69,8 +71,8 @@ export function OnboardingWizard({
     }
   }
 
-  const handleConnectCalendar = () => {
-    window.location.href = '/api/calendar/google/connect?redirect=/onboarding'
+  const handleConnectCalendar = (provider: 'google' | 'outlook') => {
+    window.location.href = `/api/calendar/${provider}/connect?redirect=/onboarding`
   }
 
   const handleSendTestSMS = async () => {
@@ -239,37 +241,56 @@ export function OnboardingWizard({
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between rounded-lg border p-4">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
-                      <GoogleCalendarIcon />
+                {isCalendarConnected ? (
+                  <div className="flex items-center justify-between rounded-lg border p-4">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
+                        {connectedProvider === 'outlook' ? <OutlookCalendarIcon /> : <GoogleCalendarIcon />}
+                      </div>
+                      <div>
+                        <p className="font-medium">
+                          {connectedProvider === 'outlook' ? 'Microsoft Outlook' : 'Google Calendar'}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          Connected as {connectedEmail}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-medium">Google Calendar</p>
-                      <p className="text-sm text-muted-foreground">
-                        {isCalendarConnected
-                          ? `Connected as ${connectedEmail}`
-                          : 'Sync your appointments automatically'}
-                      </p>
-                    </div>
-                  </div>
-                  {isCalendarConnected && (
                     <span className="text-sm text-green-600 font-medium">Connected</span>
-                  )}
-                </div>
+                  </div>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <button
+                      onClick={() => handleConnectCalendar('google')}
+                      className="flex items-center gap-4 rounded-lg border p-4 text-left transition-colors hover:bg-muted/50"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                        <GoogleCalendarIcon />
+                      </div>
+                      <div>
+                        <p className="font-medium">Google Calendar</p>
+                        <p className="text-sm text-muted-foreground">
+                          Connect your Google account
+                        </p>
+                      </div>
+                    </button>
 
-                {!isCalendarConnected && (
-                  <Button
-                    className="w-full cursor-pointer"
-                    onClick={handleConnectCalendar}
-                  >
-                    Connect Google Calendar
-                  </Button>
+                    <button
+                      onClick={() => handleConnectCalendar('outlook')}
+                      className="flex items-center gap-4 rounded-lg border p-4 text-left transition-colors hover:bg-muted/50"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                        <OutlookCalendarIcon />
+                      </div>
+                      <div>
+                        <p className="font-medium">Microsoft Outlook</p>
+                        <p className="text-sm text-muted-foreground">
+                          Connect your Outlook account
+                        </p>
+                      </div>
+                    </button>
+                  </div>
                 )}
-
-                <div className="rounded-lg bg-blue-50 p-3 text-sm text-blue-800 dark:bg-blue-900/20 dark:text-blue-300">
-                  <strong>Coming soon:</strong> Microsoft Outlook calendar integration
-                </div>
 
                 {error && (
                   <p className="text-sm text-destructive">{error}</p>
@@ -380,6 +401,17 @@ function GoogleCalendarIcon() {
       <path
         fill="currentColor"
         d="M19.5 22h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5zM9.5 7H7v2h2.5V7zm0 4H7v2h2.5v-2zm0 4H7v2h2.5v-2zm4 0h-2v2h2v-2zm0-4h-2v2h2v-2zm0-4h-2v2h2V7zm4 8h-2v2h2v-2zm0-4h-2v2h2v-2zm0-4h-2v2h2V7z"
+      />
+    </svg>
+  )
+}
+
+function OutlookCalendarIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24">
+      <path
+        fill="currentColor"
+        d="M21.5 3h-7.25V1.5h-1.5V3H2.5A1.5 1.5 0 0 0 1 4.5v15A1.5 1.5 0 0 0 2.5 21h19a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 21.5 3zM8.25 17.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm12.25-1h-5.75v-1.25h5.75v1.25zm0-3h-5.75v-1.25h5.75v1.25zm0-3h-5.75V9.25h5.75v1.25zM8.25 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 4.75a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5z"
       />
     </svg>
   )

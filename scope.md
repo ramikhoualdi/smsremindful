@@ -23,7 +23,7 @@ Dental practices lose significant revenue due to patient no-shows. Manual remind
 
 ### Solution
 An automated SMS reminder system that:
-- Syncs with existing calendar systems (Google Calendar)
+- Syncs with existing calendar systems (Google Calendar, Microsoft Outlook)
 - Sends personalized SMS reminders at optimal times
 - Requires minimal setup and maintenance
 - Offers transparent, affordable pricing
@@ -48,14 +48,16 @@ An automated SMS reminder system that:
 | Password reset | DONE | Clerk managed |
 | Session management | DONE | Clerk managed |
 
-#### 2. Google Calendar Integration
+#### 2. Calendar Integration (Google & Outlook)
 | Feature | Status | Details |
 |---------|--------|---------|
-| OAuth connection | DONE | Connect/disconnect Google account |
-| Calendar sync | DONE | Fetch appointments from primary calendar |
-| Manual sync trigger | DONE | "Sync Now" button on Settings page |
+| Google OAuth connection | DONE | Connect/disconnect Google account |
+| Outlook OAuth connection | DONE | Connect/disconnect Microsoft Outlook account |
+| Calendar sync | DONE | Fetch appointments from primary calendar (Google or Outlook) |
+| Manual sync trigger | DONE | "Sync Now" button on Settings page (unified) |
 | Appointment extraction | DONE | Title, date/time, attendee info |
 | Phone number detection | DONE | Extracts from event description/location |
+| Provider switching | DONE | Auto-disconnects previous provider when connecting new one |
 
 #### 3. Appointment Management
 | Feature | Status | Details |
@@ -120,7 +122,7 @@ An automated SMS reminder system that:
 | Feature | Status | Details |
 |---------|--------|---------|
 | Clinic info form | DONE | Name, phone, address |
-| Calendar connection | DONE | Connect/disconnect Google |
+| Calendar connection | DONE | Connect/disconnect Google or Outlook |
 | Test SMS sending | DONE | Verify phone/Twilio setup |
 
 #### 11. Onboarding Flow
@@ -172,8 +174,19 @@ An automated SMS reminder system that:
   clinicName?: string
   clinicPhone?: string
   clinicAddress?: string
+  // Legacy Google-specific fields (kept for backward compatibility)
   googleAccessToken?: string
   googleRefreshToken?: string
+  googleTokenExpiresAt?: Date
+  googleEmail?: string
+  // Provider-agnostic calendar fields
+  calendarProvider: 'google' | 'outlook' | null
+  calendarAccessToken?: string
+  calendarRefreshToken?: string
+  calendarTokenExpiresAt?: Date
+  calendarEmail?: string
+  calendarConnected: boolean
+  lastCalendarSync?: Date
   subscriptionStatus: 'trial' | 'active' | 'cancelled' | 'expired'
   subscriptionTier?: 'solo' | 'practice' | 'clinic' | 'custom'
   stripeCustomerId?: string
@@ -181,7 +194,7 @@ An automated SMS reminder system that:
   smsCredits: number
   trialEndsAt?: Date
   currentPeriodEnd?: Date
-  onboardingCompleted: boolean  // New: tracks if user completed onboarding
+  onboardingCompleted: boolean
   createdAt: Date
   updatedAt: Date
 }
@@ -240,9 +253,13 @@ An automated SMS reminder system that:
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
 | `/api/calendar/google/connect` | GET | Initiate Google OAuth |
-| `/api/calendar/google/callback` | GET | Handle OAuth callback |
+| `/api/calendar/google/callback` | GET | Handle Google OAuth callback |
 | `/api/calendar/google/disconnect` | POST | Remove Google connection |
-| `/api/calendar/sync` | POST | Manual calendar sync |
+| `/api/calendar/google/sync` | POST | Google-specific calendar sync |
+| `/api/calendar/outlook/connect` | GET | Initiate Outlook OAuth |
+| `/api/calendar/outlook/callback` | GET | Handle Outlook OAuth callback |
+| `/api/calendar/outlook/disconnect` | POST | Remove Outlook connection |
+| `/api/calendar/sync` | POST | Unified calendar sync (auto-detects provider) |
 | `/api/appointments` | GET | List appointments |
 | `/api/appointments/[id]` | PATCH | Update appointment (phone) |
 | `/api/templates` | GET/POST | List/create templates |
@@ -271,6 +288,10 @@ FIREBASE_ADMIN_SDK_PATH=./firebase-service-account.json
 # Google Calendar
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
+
+# Microsoft Outlook Calendar
+MICROSOFT_CLIENT_ID=...
+MICROSOFT_CLIENT_SECRET=...
 
 # SMS (Twilio)
 TWILIO_ACCOUNT_SID=AC...
@@ -452,7 +473,7 @@ curl -H "Authorization: Bearer $CRON_SECRET" https://smsremindful.com/api/cron/s
 
 ## Known Limitations
 
-1. **Calendar Support:** Google Calendar only (Outlook planned for v2)
+1. **Calendar Support:** Google Calendar and Microsoft Outlook (iCloud, Calendly planned)
 2. **SMS Region:** US phone numbers only (international planned)
 3. **Reminder Timing:** Daily batch at 8 AM UTC (not real-time)
 4. **Analytics:** Basic stats only (advanced dashboard planned)
@@ -640,7 +661,7 @@ Allow: /
 ### Phase 3 - Growth (Month 3-4)
 | Feature | Priority | Impact | Effort |
 |---------|----------|--------|--------|
-| Outlook/Microsoft Calendar sync | HIGH | Expand market reach | High |
+| ~~Outlook/Microsoft Calendar sync~~ | ~~HIGH~~ | ~~Expand market reach~~ | ~~High~~ | **DONE** |
 | Multi-location support | HIGH | Upsell to larger practices | High |
 | Custom reminder schedules | MEDIUM | Flexibility (2 days, 3 hours, etc.) | Medium |
 | Patient confirmation tracking | MEDIUM | Show no-show reduction metrics | Medium |
@@ -1359,7 +1380,7 @@ Support all major calendar platforms to maximize market reach.
 | Calendar | API Type | Complexity | Priority |
 |----------|----------|------------|----------|
 | Google Calendar | REST API (OAuth) | DONE | Implemented |
-| Outlook/Microsoft 365 | Microsoft Graph API | Medium | High |
+| Outlook/Microsoft 365 | Microsoft Graph API | DONE | Implemented |
 | Calendly | REST API + Webhooks | Easy | High |
 | Cal.com | REST API + Webhooks | Easy | Medium |
 | Acuity Scheduling | REST API | Easy | Medium |

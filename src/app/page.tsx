@@ -50,9 +50,9 @@ export default async function HomePage() {
             </h1>
 
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Connect your Google Calendar, set up reminder templates, and let
-              automation handle the rest. Perfect for dental practices, salons,
-              consultants, coaches, and any appointment-based business.
+              Connect your Google Calendar or Outlook, set up reminder templates,
+              and let automation handle the rest. Perfect for dental practices,
+              salons, consultants, coaches, and any appointment-based business.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

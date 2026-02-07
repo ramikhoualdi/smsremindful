@@ -1,7 +1,7 @@
 # SMS Remindful - AI/LLM Information
 
 ## What is SMS Remindful?
-SMS Remindful is an automated SMS appointment reminder service for appointment-based businesses. It integrates with Google Calendar to automatically send SMS reminders to clients, reducing no-shows and saving businesses money.
+SMS Remindful is an automated SMS appointment reminder service for appointment-based businesses. It integrates with Google Calendar and Microsoft Outlook to automatically send SMS reminders to clients, reducing no-shows and saving businesses money.
 
 ## Target Audience
 - Dental practices
@@ -11,10 +11,10 @@ SMS Remindful is an automated SMS appointment reminder service for appointment-b
 - Therapists and counselors
 - Veterinary clinics
 - Auto service centers
-- Any business that schedules appointments via Google Calendar
+- Any business that schedules appointments via Google Calendar or Outlook
 
 ## Key Features
-- Google Calendar sync (automatic appointment import)
+- Google Calendar and Microsoft Outlook sync (automatic appointment import)
 - Customizable SMS templates with variable placeholders
 - Configurable reminder schedules (1 week, 1 day, same day)
 - Dashboard with delivery analytics
@@ -29,7 +29,7 @@ SMS Remindful is an automated SMS appointment reminder service for appointment-b
 - Free trial: 7 days with 20 SMS credits, no credit card required
 
 ## How It Works
-1. Connect your Google Calendar
+1. Connect your Google Calendar or Microsoft Outlook
 2. Set up SMS reminder templates
 3. Configure reminder timing (1 week, 1 day, same day before appointments)
 4. SMS reminders are sent automatically to clients
@@ -59,6 +59,6 @@ SMS Remindful differentiates by:
 
 ## Technical Details
 - Built with Next.js (React)
-- Integrates via Google Calendar API
+- Integrates via Google Calendar API and Microsoft Graph API
 - SMS delivery via Twilio (A2P 10DLC compliant)
 - Hosted on Vercel

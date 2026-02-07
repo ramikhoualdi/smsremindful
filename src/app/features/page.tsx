@@ -20,11 +20,11 @@ import { CTASection } from '@/components/layout/CTASection'
 export const metadata: Metadata = {
   title: 'Features - Automated SMS Appointment Reminders',
   description:
-    'Explore SMS Remindful features: Google Calendar sync, customizable SMS templates, flexible reminder schedules, analytics dashboard, and TCPA compliance. Reduce no-shows automatically.',
+    'Explore SMS Remindful features: Google Calendar and Outlook sync, customizable SMS templates, flexible reminder schedules, analytics dashboard, and TCPA compliance. Reduce no-shows automatically.',
   keywords: [
     'SMS reminder features',
     'appointment reminder software features',
-    'Google Calendar SMS integration',
+    'calendar SMS integration',
     'automated text reminders',
     'customizable SMS templates',
     'appointment analytics',
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Features - SMS Remindful',
     description:
-      'Automated SMS appointment reminders with Google Calendar sync, custom templates, and analytics.',
+      'Automated SMS appointment reminders with Google Calendar and Outlook sync, custom templates, and analytics.',
   },
 }
 
 const coreFeatures = [
   {
     icon: Calendar,
-    title: 'Google Calendar Sync',
+    title: 'Calendar Sync',
     description:
-      'Connect your Google Calendar in one click. Appointments sync automatically - no manual data entry required.',
+      'Connect your Google Calendar or Microsoft Outlook in one click. Appointments sync automatically - no manual data entry required.',
     details: [
       'One-click OAuth connection',
       'Automatic appointment import',
@@ -133,11 +133,6 @@ const additionalFeatures = [
 ]
 
 const comingSoonFeatures = [
-  {
-    title: 'Outlook Calendar Sync',
-    description: 'Connect Microsoft Outlook and Office 365 calendars.',
-    eta: 'Q2 2025',
-  },
   {
     title: 'Two-Way SMS',
     description: 'Let clients confirm or cancel appointments via text reply.',
@@ -285,7 +280,7 @@ export default function FeaturesPage() {
           <h2 className="text-2xl font-bold mb-8">All Plans Include</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
             {[
-              'Google Calendar sync',
+              'Google Calendar & Outlook sync',
               'Customizable templates',
               'Automated scheduling',
               'Dashboard analytics',

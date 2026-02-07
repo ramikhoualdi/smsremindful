@@ -39,7 +39,7 @@ const competitors = [
     features: {
       smsReminders: true,
       googleCalendar: true,
-      outlookCalendar: 'coming',
+      outlookCalendar: true,
       customTemplates: true,
       multipleTimings: true,
       analytics: true,
@@ -301,12 +301,12 @@ export default function ComparePage() {
               </div>
               <div>
                 <h3 className="font-semibold mb-2">
-                  Works With Google Calendar
+                  Works With Your Calendar
                 </h3>
                 <p className="text-muted-foreground">
-                  Many businesses already use Google Calendar. SMS Remindful
-                  connects directly - no need to learn new software or migrate
-                  your scheduling system.
+                  SMS Remindful connects directly to Google Calendar and Microsoft
+                  Outlook - no need to learn new software or migrate your
+                  scheduling system. More calendars coming soon.
                 </p>
               </div>
             </div>
@@ -358,7 +358,7 @@ export default function ComparePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="h-4 w-4 mt-0.5 shrink-0" />
-                  <span>Practices already using Google Calendar</span>
+                  <span>Practices already using Google Calendar or Outlook</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="h-4 w-4 mt-0.5 shrink-0" />

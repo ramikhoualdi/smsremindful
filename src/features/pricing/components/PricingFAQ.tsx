@@ -9,17 +9,17 @@ const generalFaqs = [
   {
     question: 'How does the free trial work?',
     answer:
-      'Start with a 7-day free trial that includes 20 SMS credits. No credit card required. Connect your Google Calendar, set up your reminder templates, and see the value before committing to a paid plan.',
+      'Start with a 7-day free trial that includes 20 SMS credits. No credit card required. Connect your Google Calendar or Outlook, set up your reminder templates, and see the value before committing to a paid plan.',
   },
   {
     question: 'What calendars do you support?',
     answer:
-      'SMS Remindful currently integrates with Google Calendar. We automatically sync your appointments and extract client information to send reminders. Outlook/Microsoft Calendar integration is planned for a future release.',
+      'SMS Remindful currently integrates with Google Calendar and Microsoft Outlook. We automatically sync your appointments and extract client information to send reminders. More calendar integrations are coming soon.',
   },
   {
     question: 'What industries can use SMS Remindful?',
     answer:
-      'SMS Remindful works for any appointment-based business including dental practices, medical clinics, salons and spas, consultants, coaches, therapists, veterinary clinics, auto services, and any business that schedules appointments via Google Calendar.',
+      'SMS Remindful works for any appointment-based business including dental practices, medical clinics, salons and spas, consultants, coaches, therapists, veterinary clinics, auto services, and any business that schedules appointments via Google Calendar or Outlook.',
   },
   {
     question: 'Is this HIPAA compliant?',
@@ -130,7 +130,7 @@ export function PricingFAQ() {
           <h3 className="text-xl font-semibold mb-6">All Plans Include</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
             <div className="flex items-center justify-center gap-2">
-              <span className="text-green-600">✓</span> Google Calendar sync
+              <span className="text-green-600">✓</span> Google Calendar & Outlook sync
             </div>
             <div className="flex items-center justify-center gap-2">
               <span className="text-green-600">✓</span> Customizable templates
